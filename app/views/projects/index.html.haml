@@ -1,0 +1,81 @@
+
+:javascript
+  $(window).on('load', function() {
+        $('#myModal').modal('show'); 
+  });
+ 
+- if current_user.transections.sum(:amount_captured) < 10
+  = render "projects/modal" 
+
+- if @subscription_id.present?
+  %script{:async => "", :src => "https://script.tapfiliate.com/tapfiliate.js", :type => "text/javascript"}
+  :javascript
+    var pre =  "#{ @pre }";
+    var subscription_id = "#{ @subscription_id }";
+    var customer_id = "#{ @customer_id }";
+
+    (function(t,a,p){t.TapfiliateObject=a;t[a]=t[a]||function(){
+    (t[a].q=t[a].q||[]).push(arguments)}})(window,'tap');
+
+    tap('create', '11582-631cc5', { integration: "stripe" });
+    tap('conversion', subscription_id, pre, {customer_id: customer_id});
+      (function(t,a,p){t.TapfiliateObject=a;t[a]=t[a]||function(){
+      (t[a].q=t[a].q||[]).push(arguments)}})(window,'tap');
+
+      tap('create', '11582-631cc5');
+      tap('detect', {cookie_domain: 'interappusa.com'});
+
+- if @payment.present?
+  %script(async="" src="https://script.tapfiliate.com/tapfiliate.js" type="text/javascript")
+  :javascript
+    var i =
+    (function(t,a,p){t.TapfiliateObject=a;t[a]=t[a]||function(){
+    (t[a].q=t[a].q||[]).push(arguments)}})(window,'tap');
+
+    tap('create', '11582-631cc5', { integration: "stripe" });
+    tap('conversion', "#{@payment_charge["id"]}", #{@payment.amount}, {customer_id: "#{current_user.stripe_customer_id}"});
+
+#project-index
+  .row
+    .col-md-12.text-center.mt-3
+      %h5.no-margin
+        Current Campaigns
+      %p.no-margin
+        These are your current campaigns,
+      %p.no-margin
+        click to edit and update your content.
+
+  .row.mt-5
+    - @projects.each do |project|
+      .project-wrap
+        - if project.status == "paused"
+          %i.material-icons.project-pause
+            pause
+
+        - if Rails.env.development? || Rails.env.test?
+          .project-index-image(style="background-image: url('#{rails_blob_url(project.image)}');")
+
+        - else
+          .project-index-image(style="background-image: url('#{project.image_path}');")
+
+        .text-center.project-text
+          = project.name
+
+        .project-actions
+          = link_to pause_project_path(project), method: :post do
+            - if project.status == "paused"
+              = I18n.t("project.index.start")
+            - else
+              = I18n.t("project.index.pause")
+          |
+          = link_to edit_project_path(project), data: { remote: true } do
+            = I18n.t("project.index.edit")
+          |
+          = link_to project_path(project), method: :delete, data: { confirm: "Are you sure you want to delete #{project.name}?" } do
+            = I18n.t("project.index.delete")
+          |
+          = link_to archive_project_path(project), method: :post do
+            = I18n.t("project.index.archive")
+
+  #new_project.modal.fade(tabindex="-1" role="dialog" data-backdrop="static")
+

@@ -1,0 +1,169 @@
+= javascript_include_tag "session"
+
+%script{async: "", src: "https://script.tapfiliate.com/tapfiliate.js", type: "text/javascript"}
+:javascript
+  (function(t,a,p){t.TapfiliateObject=a;t[a]=t[a]||function(){
+  (t[a].q=t[a].q||[]).push(arguments)}})(window,'tap');
+
+  tap('create', '11582-631cc5', { integration: "stripe" });
+  tap('detect');
+
+#signup-wrap
+  .div.back-link
+    %a
+      %a(href="https://www.start.interappusa.com/pricing")←  Back To Pricing
+  .d-flex.flex-wrap.flex-item-top#text-div
+    .intro-text
+      .div.logo-container
+        = image_tag "signup-logo.png", class: 'mt-4'
+      %h1.title-text
+        = registeration_headline
+      .row.field-container
+        .text-list.list-item-left
+          .div.right-div
+            .list-item
+              = image_tag "icon_feather_check_circle.png"
+              %p.list-text
+                Increase consumer <br> engagements
+
+            .list-item
+              = image_tag "icon_feather_check_circle.png"
+              %p.list-text
+                = raw plan_fee_description
+          .div.right-div
+            .list-item
+              = image_tag "icon_feather_check_circle.png"
+              %p.list-text
+                = raw plan_time_description
+
+            .list-item
+              = image_tag "icon_feather_check_circle.png"
+              %p.list-text
+                Still have questions
+                %a(href="https://www.start.interappusa.com/contact-us") <br> Please contact us →
+            .list-item.back-link-hide{style: 'display:none;'}
+              %a
+                %a(href="https://www.start.interappusa.com/pricing")←  Back To Pricing
+
+      .col-auto.signup-image
+        = image_tag "LCD_mobile_img.png"
+
+    .col-sm.flex-item-right
+      .div.header-hide
+        .div.logo-container-logo
+          = image_tag "signup-logo.png", class: 'ml-4 mt-4'
+
+        %h1.title-text-header
+          = registeration_headline
+
+      .form-wrap
+        .form-card
+          = form_with scope: :user, url: user_registration_path(:a => @plan, :pre => @amount, :time => @time), local: true, html: { id: "new_user" } do |f|
+
+            %div.form-text.make-first-lower
+              Fill out the form to create your account.
+
+            - if not_yearly_package && !params[:pre].blank?
+              %div.form-text.make-first-lower
+                Your card will not be charged until after the trial period has ended.
+
+              - if defined?(resource) and resource
+                = devise_error_messages!
+              - flash.each do |key, value|
+                %div(class="alert alert-#{key}")
+                  = value
+
+            .card
+              %h6.card-payment-header.font-weight-bold
+                Account Details
+                .card-body
+                %input(id="plan" type="hidden" name="plan" value="#{@plan}")
+                %input(id="amount" type="hidden" name="amount" value="#{@amount}")
+                %input(id="time" type="hidden" name="time" value="#{@time}")
+
+                .row
+                  .col
+                    .form-group
+                      %label.signup-label(for="firstName")
+                        First Name
+                      .form-group-box
+                        = f.text_field :first_name, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+                  .col
+                    .form-group
+                      %label.signup-label(for="lastName")
+                        Last Name
+                      .form-group-box
+                        = f.text_field :last_name, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+
+                .form-group
+                  %label.signup-label(for="phone_number")
+                    Phone Number
+                  .form-group-box
+                    = f.number_field :phone_number, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+
+                .form-group
+                  %label.signup-label(for="email")
+                    Email
+                  .form-group-box
+                    = f.text_field :email, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+
+                .row
+                  .col
+                    .form-group
+                      %label.signup-label(for="password")
+                        Password
+                      .form-group-box
+                        = f.text_field :password, type: :password, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+                  .col
+                    .form-group
+                      %label.signup-label(for="confirm password")
+                        Confirm Password
+                      .form-group-box
+                        = f.text_field :password_confirmation, type: :password, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+              -if !@amount.blank?
+                .form-group
+                  %label.signup-label(for="firstName")
+                    Credit Card
+                  .form-group-box
+                    = f.text_field :credit_card, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+                .row
+                  .col-4
+                    .form-group
+                      %label.signup-label(for="expiry")
+                        Exp
+                      .form-group-box
+                        = f.text_field :exp_date, class: "form-control form-input-group", placeholder: "#{'mm/yy'}"
+                  .col-4
+                    .form-group
+                      %label.signup-label(for="cvc")
+                        CSC/CVC
+                      .form-group-box
+                        = f.text_field :cvc, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+                  .col-4
+                    .form-group
+                      %label.signup-label(for="postCode")
+                        Zip
+                      .form-group-box
+                        = f.text_field :postCode, class: "form-control form-input-group", placeholder: "#{'Enter here'}"
+
+                .form-group
+                  = f.submit button_text(@amount, @time), class: "btn btn-success btn-lg btn-block btn-submit-height mb-4"
+              -else
+                = f.submit 'Signup', class: "btn btn-success btn-lg btn-block btn-submit-height mb-4"
+              .check-policy
+                .form-check
+                  %input#flexCheckIndeterminate.form-check-input{:type => "checkbox", :value => "", :required => true}
+                  %label.form-check-label{:for => "flexCheckIndeterminate"}
+                    Please check mark this box to agree to our
+                    %a(href="#")terms of use
+                    and
+                    %a(href="#")user agreement policy
+
+              .payment-image-wrap
+                = image_tag "secure_img.png", class: "payment-image"
+
+
+
+
+
+

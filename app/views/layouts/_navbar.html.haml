@@ -1,0 +1,24 @@
+%nav.navbar.navbar-light.navbar-expand-md.navbar-expand-lg.navbar-toggleable-md
+  %button.navbar-toggler(aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation" data-target="#navbarTogglerDemo01" data-toggle="collapse" type="button")
+    %span.navbar-toggler-icon
+
+  .collapse.navbar-collapse.justify-content-between
+    .navbar-brand
+      %a.ml-35.brand-logo(href="/")
+        = image_tag "logo.png"
+
+    %ul.navbar-nav
+      - if controller_name == "sessions"
+        %li.nav-item
+          = link_to I18n.t("layout.login"), new_user_session_path, class: "nav-link"
+        %li.nav-item
+          = link_to I18n.t("layout.signup"), new_user_registration_path, class: "nav-link"
+      - else
+        %li.nav-item.balance
+          Balance: 
+          %span
+            = current_user.transections.sum(:amount_captured)
+            $
+
+        %li.nav-item
+          = link_to I18n.t("layout.logout"), destroy_user_session_path, method: :delete, class: "nav-link"

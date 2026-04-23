@@ -1,0 +1,7 @@
+{
+  "name": "inter-app",
+  "private": true,
+  "dependencies": {
+    "turbolinks": "^5.2.0"
+  }
+}

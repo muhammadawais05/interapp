@@ -1,0 +1,40 @@
+<div class="tab-content card" id="myTabContent">
+  <div class="container" id="analytics">
+    <div class="title p-0">
+      <h3><strong> <%= I18n.t("analytics.title") %> </strong></h3>
+      <p class="analtyics-description"><%= I18n.t("analytics.description") %></p>
+    </div>
+    <div class="row mt-5 details">
+      <div class="campaign-tab">
+        <p class="campaign-tab-text">Active Campaigns</p>
+        <div class="tab-value"><p><%= @active_projects %></p></div>
+      </div>
+      <div class="campaign-tab">
+        <p class="campaign-tab-text">Account limit</p>
+        <div class="tab-value"><p><%= @allowed_campaigns %></p></div>
+      </div>
+    </div>
+    <div class="row table-container mb-4">
+      <div class="detail-table mt-5">
+        <table class="table table-borderless">
+          <thead>
+            <tr class="title-row">
+              <th scope="col">CAMPAIGN NAME</th>
+              <th scope="col">TOTAL INTERACTIONS</th>
+              <th scope="col">INTERACTION COST</th>
+            </tr>
+          </thead>
+          <% @projects.each do |project| %>
+          <tbody>
+            <tr>
+              <td><%= project.name %></td>
+              <td><%=  project.total_interactions %></td> 
+              <td><%= "#{number_to_currency((project.total_interactions * (project.user.amount_per_experince*0.01)))}" %></td>
+            </tr>
+          </tbody>
+          <% end %>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+  <aside class="col-12 p-0 interapp-sidenav d-flex justify-content-center interapp-sidenav">
+    <ul class="sidenav sidenav-fixed p-0">
+      <li>
+        <div class="navbar-brand">
+          <a class="ml-35 brand-logo">
+            <%= image_tag "interapp-logo.png"%>
+          </a>
+        </div>
+      </li>
+      <li class="link" id="creator">
+        <%= link_to new_project_path, class: "mt-5 d-flex align-items-center" do %>
+          <span class="material-icons-outlined sidebar-icon">note_add</span>
+          Creator
+        <% end %>
+      </li>
+      <li class="link">
+        <%= link_to root_path, class: "d-flex align-items-center" do %>
+          <span class="material-icons-outlined sidebar-icon">description</span>
+          Campaigns
+        <% end %>
+      </li>
+      <li class="link">
+        <%= link_to coming_soon_projects_path, class: "d-flex align-items-center" do %>
+          <span class="material-icons-outlined sidebar-icon">data_usage</span>
+          Analytics
+        <% end %>
+      </li>
+      <li class="link">
+        <%= link_to tutorials_commons_path, class: "d-flex align-items-center" do %>
+          <span class="material-icons-outlined sidebar-icon">videocam</span>
+          Tutorials
+        <% end %>
+      </li>
+      <li class="link">
+        <%= link_to share_campaigns_commons_path, class: "d-flex align-items-center" do %>
+          <span class="material-icons-outlined sidebar-icon">send</span>
+          Share Campaign
+        <% end %>
+      </li>
+      <li class="link">
+        <%= link_to animations_commons_path, class: "d-flex align-items-center" do %>
+          <span class="material-icons-outlined sidebar-icon">layers</span>
+          3D & Animation
+        <% end %>
+      <li class="link">
+        <%= link_to settings_user_path(current_user), class: "d-flex align-items-center" do %>
+          <span class="material-icons-outlined sidebar-icon">settings</span>
+          Settings
+        <% end %>
+      </li>
+      </li>
+    </ul>
+  </aside>
+

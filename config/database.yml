@@ -1,0 +1,29 @@
+default: &default
+  adapter: postgresql
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  <<: *default
+  database: interapp_development
+  username: <%= ENV["PG_USERNAME"] %>
+  password: <%= ENV["PG_PASSWORD"] %>
+
+
+test:
+  <<: *default
+  database: interapp_test
+
+production:
+  <<: *default
+  database: interapp_production
+  username: <%= ENV["PG_USERNAME"] %>
+  password: <%= ENV["PG_PASSWORD"] %>
+  pool: <%= ENV["PG_POOL"] || 10 %>
+
+staging:
+  <<: *default
+  database: interapp_staging
+  username: <%= ENV["PG_USERNAME"] %>
+  password: <%= ENV["PG_PASSWORD"] %>
+  pool: <%= ENV["PG_POOL"] || 10 %>

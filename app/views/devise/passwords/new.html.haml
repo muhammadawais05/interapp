@@ -1,0 +1,20 @@
+.row#login-wrap
+  .col-6.divide-one
+    = image_tag "logo.png", class: "signin-logo"
+
+    .h2.login-title
+      %h2 Forgot your password?
+
+    = form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f|
+      .form-group
+        = f.email_field :email, autofocus: true, autocomplete: "email", placeholder: I18n.t("login.email"), class: "form-control"
+      = devise_error_messages!
+      - flash.each do |key, value|
+        %div(class="flash #{key}")
+          = value 
+      .d-flex.justify-content-md-start
+        = render "devise/shared/links"
+      .d-flex.justify-content-md-center
+        = f.submit "Send me reset password instructions", class: "btn btn-primary btn-login"
+
+

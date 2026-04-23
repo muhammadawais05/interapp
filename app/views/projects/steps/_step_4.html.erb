@@ -1,0 +1,119 @@
+<div class="tab-pane fade" id="media" aria-labelledby="media" role="tabpanel">
+  <div class="title mb-3">
+    <h3> <strong> <%= I18n.t("project.index.modal.media_title") %> </strong></h3>
+    <p>
+      <%= I18n.t("project.index.modal.media_text_1") %>
+      <a href="https://giphy.com/" target="_blank">Gighy.com.</a>
+      <%= I18n.t("project.index.modal.media_text_2") %>
+    </p>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <p class="text-danger pl-5 d-none">
+        <%= I18n.t("project.index.modal.enter_input") %>
+      </p>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="col col-form-label">
+      <%= image_tag "upload.png", class: "project-link-icons" %>
+      <strong>
+        <%= I18n.t("project.index.modal.upload_video") %> :
+        <span class="text-danger fw-bolder"> <%= I18n.t("project.index.modal.upload_video_note") %> </span>
+      </strong>
+    </label>
+    <div class="container media-radio">
+      <div class="col-auto" style="padding: 0%;">
+        <%= f.radio_button :selected_media, "video_media", id: 'project_video_link', class: "form-check-input1 connect-radio media-radio", checked: true %>
+      </div>
+      <div class="fileUploadInput col-12" id="video_media" >
+        <%= f.file_field :video, id: "formFile", accept: 'video/mp4,video/x-m4v,video/*', class: "video-upload", disabled: @project.selected_media && @project.selected_media != "video_media" %>
+      <button><%= I18n.t("project.index.modal.browse") %></button></div>
+    </div>
+  </div>
+  <div class="row justify-content-md-center mt-5">
+      <div class="col-3"><hr></div>
+      <p class="or">
+          <%= I18n.t("project.index.modal.or") %>
+      </p>
+      <div class="col-3"><hr></div>
+  </div>
+  <div class="form-group">
+    <label class="col col-form-label">
+      <%= image_tag "projects/giphy.png", class: "project-link-icons" %>
+      <strong>
+        <%= I18n.t("project.index.modal.giphy") %>
+      </strong>
+    </label>
+    <div class="container media-radio">
+      <div class="col-auto" style="padding: 0;">
+        <%= f.radio_button :selected_media, "giphy_media", class: "form-check-input1 connect-radio media-radio" %>
+      </div>
+      <div class="col-12" id="giphy_media">
+        <%= f.url_field :gif_link, class: "form-control form-input-group  ", placeholder: "Enter here", disabled:  @project.selected_media != "giphy_media", required: true %>
+      </div>
+    </div>
+  </div>
+  <div class="form-group d-none" id= "audio_media">
+    <label class="col col-form-label">
+      <%= image_tag "projects/mic.png", class: "project-link-icons" %>
+      <strong>
+        <%= I18n.t("project.index.modal.upload_audio") %>
+      </strong>
+    </label>
+    <div class="fileUploadInput col-12" >
+      <%= f.file_field :audio,  accept: 'audio/mp3', class: "video-upload"%>
+      <button><%= I18n.t("project.index.modal.browse") %></button>
+    </div>
+  </div>
+  <div class="option_2 <%= @project.template == "option_2" ? '' : 'd-none'%>">
+    <div class="col-12 d-flex align-items-center">
+      <%= image_tag 'pictures.png', class: 'project-link-icons' %>
+      <div class="col-fluid">
+        <%= I18n.t("project.index.modal.custom_imagery") %>
+      </div>
+    </div>
+    <div class="col px-4">
+      <div class="d-none" id="remove_attachments">
+        <%= f.select :remove_attachments, options_for_select(@project.gallery_images.map{ |gi| gi.id }), {}, { multiple: true } %>
+      </div>
+      <small class="secondary-text">
+        <%= I18n.t("project.index.modal.gallery_message") %>
+      </small>
+      <div class="d-flex flex-wrap">
+        <% if @project.new_record? %>
+          <% (1..4).each do |index| %>
+            <div class="row col-12 custom-file gallery-wrap mt-5">
+              <%= f.file_field :gallery_images, multiple: true, class: "custom-file-input", id: "gallery-images#{index}", accept: 'image/jpeg, image/jpg, image/png' %>
+              <label class="custom-file-label form-input-group" for="gallery-images<%=index%>" style="color: #C3C3C3">
+                <% if @project.id.present? %>
+                  <%= @project.image.filename.to_s %>
+                <% else %>
+                  <%= I18n.t("project.index.modal.Enter_here") %>
+                <% end %>
+              </label>
+            </div>
+          <% end %>
+        <% else %>
+          <% @project.gallery_images.each_with_index do |gi, index| %>
+            <div class="custom-file gallery-wrap d-none mt-3" id="empty-uploaded-<%=index%>">
+              <%= f.file_field :gallery_images, multiple: true, class: "custom-file-input", id: "gallery-images#{index}", accept: 'image/jpeg, image/jpg, image/png' %>
+              <label class="custom-file-label form-input-group" for="gallery-images<%=index%>"></label>
+            </div>
+            <div class="custom-file gallery-wrap uploaded-gallery mt-3" data-sibling-id="<%=index%>">
+              <label class="custom-file-label form-input-group" for="gallery-images<%=index%>" data-remove-id="<%= gi.id%>">
+                <%= gi.filename.to_s %>
+              </label>
+            </div>
+          <% end %>
+          <% (@project.gallery_images.count..5).each do |index| %>
+            <div class="custom-file gallery-wrap mt-3">
+              <%= f.file_field :gallery_images, multiple: true, class: "custom-file-input", id: "gallery-images#{index}", accept: 'image/jpeg, image/jpg, image/png' %>
+              <label class="custom-file-label form-input-group" for="gallery-images<%=index%>" ></label>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+<div class="tab-pane fade" id="links" aria-labelledby="links" role="tabpanel">
+  <div class="row non-processing">
+    <div class="col-md-12">
+    <h3> <strong> <%= I18n.t("project.index.modal.connect_links") %> </strong> </h3>
+      <p>
+          <%= I18n.t("project.index.modal.link_text") %>
+      </p>
+    </div>
+  </div>
+  <div class="row non-processing mt-5">
+    <div class="col-md-10">
+      <div class="form-check">
+        <%= f.radio_button :selected_links, "social", class: "form-check-input connect-radio", checked: true  %>
+        <lable class="form-check-label h3">
+          <%= I18n.t("project.index.modal.social_links") %>
+        </lable>
+      </div>
+    </div>
+  </div>
+  <div class="secondary-text ml-4 non-processing">
+    <%= I18n.t("project.index.modal.social_message") %>
+  </div>
+  <div class="form-row non-processing mt-5 flex-column" id="social">
+    <div class="col-md-4 d-flex">
+      <%= image_tag "projects/facebook_icon", class: "social-icon" %>
+        <span class="social-label d-flex align-items-center">
+          <%= I18n.t("project.index.modal.facebook") %>
+        </span>
+    </div>
+    <div class="col mt-4">
+      <%= f.url_field :fb_link, placeholder: "Enter here", class: "form-control form-input-group" %>
+    </div>
+    <div class="col-md-4 mt-4 d-flex">
+      <%= image_tag "projects/Instagram_Icon", class: "social-icon" %>
+        <span class="social-label d-flex align-items-center">
+          <%= I18n.t("project.index.modal.instagram") %>
+        </span>
+    </div>
+    <div class="col mt-4">
+      <%= f.url_field :insta_link, placeholder: "Enter here", class: "form-control form-input-group" %>
+    </div>
+    <div class="col-md-4 mt-4 d-flex">
+      <%= image_tag "projects/url_icon", class: "social-icon" %>
+        <span class="social-label d-flex align-items-center">
+          <%= I18n.t("project.index.modal.website") %>
+        </span>
+    </div>
+    <div class="col mt-4">
+      <%= f.url_field :web_link, placeholder: "Enter here", class: "form-control form-input-group" %>
+    </div>
+  </div>
+   <div class="row justify-content-md-center mt-4 non-processing">
+      <div class="col-3"><hr></div>
+      <p class="or">
+          <%= I18n.t("project.index.modal.or") %>
+      </p>
+      <div class="col-3"><hr></div>
+  </div>
+  <div class="row non-processing mt-4 mb-5">
+    <div class="col-md-10 ml-4">
+      <div class="form-check">
+        <%= f.radio_button :selected_links, "custom", class: "form-check-input connect-radio" %>
+        <lable class="form-check-label h3">
+          <%= I18n.t("project.index.modal.custom_button") %>
+        </lable>
+      </div>
+        <div class="secondary-text ml-4">
+          <%= I18n.t("project.index.modal.custom_button_message") %>
+        </div>
+    </div>
+  </div>
+  <div class="row non-processing" id="custom">
+    <div class="col-md-12">
+      <%= f.fields_for :custom_links do |cl| %>
+        <div class="row px-4" id="button-field">
+          <div class="col-md-6">
+            <div class="custom-file">
+              <%= cl.file_field :icon, class: "custom-file-input", id: "icon-file", accept: 'image/jpeg, image/jpg, image/png', data: { max_file_size: 1.megabytes }, disabled: @project.new_record? || @project.selected_links != "custom" %>
+              <label class="custom-file-label form-input-group" for="icon-file" style="color: #C3C3C3">
+                <% if cl.object.id.present? and cl.object.icon.attached? %>
+                  <%= cl.object.icon.filename.to_s %>
+                <% else %>
+                  <%= I18n.t("project.index.modal.choose_file") %>
+                <% end %>
+              </label>
+            </div>
+          </div>
+          <div class="col-md-6" id="link-field">
+            <%= cl.hidden_field :id %>
+            <%= cl.url_field :link, placeholder: "http://www.input uniq URL", class: "form-control custom-links form-input-group", disabled: @project.new_record? || @project.selected_links != "custom" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <div class="row processing mt-3 d-none">
+    <div class="col mb-5">
+      <h3>
+        <%= I18n.t("project.index.modal.uploading") %>
+      </h3>
+      <p>
+        <%= I18n.t("project.index.modal.uploading_message") %>
+      </p>
+    </div>
+  </div>
+  <div class="row processing mb-5 d-none">
+    <div class="col">
+      <div class="progress">
+        <div class="progress-bar progress-bar-striped progress-bar-animated" id="moving-progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" ></div>
+      </div>
+    </div>
+  </div>
+</div>

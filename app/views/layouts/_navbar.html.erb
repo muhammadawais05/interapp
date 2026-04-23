@@ -1,0 +1,29 @@
+<nav class="navbar navbar-light navbar-expand-md navbar-expand-lg navbar-toggleable-md">
+  <button class="navbar-toggler">(aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation" data-target="#navbarTogglerDemo01" data-toggle="collapse" type="button")
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse justify-content-between">
+      <h3 class="nav-title">
+          Interactive Creator
+      </h3>
+    <ul class="navbar-nav">
+      <% if controller_name == "sessions" %>
+        <li class="nav-item">
+          <%= link_to I18n.t("layout.login"), new_user_session_path, class: "nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to I18n.t("layout.signup"), new_user_registration_path, class: "nav-link" %>
+        </li>
+      <% else %>
+        <li class="nav-item logout mr-5">
+          <span class="balance-nav"> <%= " Balance: $#{(current_user.balance).to_f/100}" %> </span>
+          <%= link_to I18n.t("layout.logout"), destroy_user_session_path, method: :delete, class: "nav-logout nav-link mr-0" %>
+          <%= image_tag 'logout.png', class: 'logout-image' %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</nav>
+
+
+

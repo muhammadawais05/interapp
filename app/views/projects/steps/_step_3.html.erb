@@ -1,0 +1,50 @@
+<div class="tab-pane fade" id="target" aria-labelledby="target" role="tabpanel" >
+  <div class="row">
+    <div class="col-md-12">
+      <div class="form-group name-wrap">
+        <div class="title mb-2">
+          <h3><strong> <%= I18n.t("project.index.modal.upload_target") %> </strong></h3>
+          <p> <%= I18n.t("project.index.modal.upload_description") %> </p>
+        </div>
+        <div class="label">
+          <span class="material-icons label-icon" style="color: #A6B3D8">description</span>
+          <label>
+              <%= I18n.t("project.index.modal.name") %>
+          </label>
+        </div>
+        <i class="spinner-border text-light name-spinner"></i>
+        <%= f.text_field :name, class: "form-control form-input-group", required: true, id: "project_name", placeholder: "Enter here" %>
+        <span class="help-inline d-none text-danger" id="name-error">
+          <%= I18n.t("project.index.modal.name_exists") %>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="form-group">
+        <div class="label">
+          <span class="material-icons-outlined label-icon" style="color: #54A55B">add_photo_alternate</span>
+          <label>
+              <%= I18n.t("project.index.modal.add_target") %>
+          </label>
+        </div>
+        <div class="custom-file">
+          <%= f.file_field :image, class: "custom-file-input ", id: "validatedCustomFile", accept: 'image/jpeg, image/jpg, image/png', data: { max_file_size: 1.megabytes }, required: true %>
+          <label class="custom-file-label form-input-group" for="validatedCustomFile" style="color: #C3C3C3">
+            <% if @project.id.present? %>
+              <%= @project.image.filename.to_s %>
+            <% else %>
+              <%= I18n.t("project.index.modal.Enter_here") %>
+            <% end %>
+          </label>
+        </div>
+      </div>
+          <p class="m-0">
+            <strong class="small secondary-text">
+              <%= I18n.t("project.index.modal.target_description") %>
+            </strong>
+          </p>
+    </div>
+  </div>
+</div>

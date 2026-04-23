@@ -1,0 +1,37 @@
+.row#login-wrap
+  .col-6.divide-one
+    = image_tag "logo.png", class: "signin-logo"
+
+    .h2.login-title
+      = I18n.t("login.title")
+
+    = form_for(:user, url: session_path(:user)) do |f|
+      .form-group
+        = f.text_field :email, placeholder: I18n.t("login.email"), class: "form-control"
+
+      .form-group
+        = f.password_field :password, placeholder: I18n.t("login.password"), class: "form-control"
+      = devise_error_messages!
+      - flash.each do |key, value|
+        %div(class="alert alert-#{key == 'notice' ? 'notice' : 'danger' }")
+          = value
+      .d-flex.justify-content-md-start
+        = render "devise/shared/links"
+      .d-flex.justify-content-md-center
+        = f.submit I18n.t("login.log_in_button"), class: "btn btn-primary btn-login"
+
+  .col-6.divide-two
+    %p.text-description
+      = I18n.t("login.login_descirption")
+    %p
+      = I18n.t("login.dont_have")
+
+    .d-flex.justify-content-center
+      = link_to "https://www.start.interappusa.com/pricing", class: "btn btn-primary starting-creating" do
+        = I18n.t("login.start_creating")
+
+    = image_tag "LCD.png", class: "lcd-image"
+
+= render "devise/shared/footer"
+
+

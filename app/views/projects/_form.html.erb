@@ -1,0 +1,106 @@
+<%= javascript_include_tag 'project' %>
+<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="exampleModalLongTitle">
+        <%= I18n.t("project.index.modal.title") %>
+      </h5>
+      <button class="close" aria-label="Close" data-dismiss="modal" type="button">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <%= form_for @project, id: "new-project-form", multipart: true, remote: true, format: 'json', authenticity_token: true, data: { type: :json } do |f| %>
+        <div class="form-content">
+          <h4>
+            <div id="modal-error">
+              <%= I18n.t("project.index.modal.error") %>
+            </div>
+          </h4>
+          <div class="d-flex">
+            <ul class="nav nav-tabs mx-auto justify-content-center" id="project-tabs" role="tablist">
+              <li class="nav-item">
+                <a class="nav-link active list-inline-item" id="orientation-tab" aria-controls="home" aria-selected="true" data-toggle="tab" href="#orientation" role="tab">
+                  1
+                </a>
+                <p>
+                  <%= I18n.t("project.index.modal.layout_orientation") %>
+                </p>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link list-inline-item" id="template-tab" aria-controls="home" aria-selected="true" data-toggle="tab" href="#template" role="tab">
+                  2
+                </a>
+                <p>
+                  <%= I18n.t("project.index.modal.tempalte") %>
+                </p>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link list-inline-item" id="target-tab" aria-controls="home" aria-selected="true" data-toggle="tab" href="#target" role="tab">
+                  3
+                </a>
+                <p>
+                  <%= I18n.t("project.index.modal.upload_target") %>
+                </p>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link list-inline-item" id="media-tab" aria-controls="home" aria-selected="true" data-toggle="tab" href="#media" role="tab">
+                  4
+                </a>
+                <p>
+                  <%= I18n.t("project.index.modal.connect_media") %>
+                </p>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link list-inline-item" id="links-tab" aria-controls="home" aria-selected="true" data-toggle="tab" href="#links" role="tab">
+                  5
+                </a>
+                <p>
+                  <%= I18n.t("project.index.modal.connect_links") %>
+                </p>
+              </li>
+              <% if @project.new_record? %>
+                <li class="nav-item">
+                  <a class="nav-link list-inline-item" id="preview-tab" aria-controls="home" aria-selected="true" data-toggle="tab" href="#preview" role="tab">
+                    6
+                  </a>
+                  <p>
+                    <%= I18n.t("project.index.modal.preview") %>
+                  </p>
+                </li>
+              <% end %>
+              <hr/>
+            </ul>
+          </div>
+          <div class="tab-content card" id="myTabContent">
+            <% max = @project.new_record? ? 6 : 5 %>
+            <% (1..max).each do |index| %>
+              <%= render "projects/steps/step_#{index}", f: f %>
+            <% end %>
+            <div class="row justify-content-md-center">
+              <div class="col-md-8 d-flex justify-content-center mt-5">
+                <button class="btn btn-outline-primary main-btn" id="backedit">
+                  <span class="material-icons mr-3">arrow_back</span>
+                  <%= I18n.t("project.index.modal.back") %>
+                </button>
+                <button class="btn btn-outline-primary main-btn" id="nextedit">
+                  <%= I18n.t("project.index.modal.next") %>
+                  <span class="material-icons ml-3" id="arrow-icon">arrow_forward</span>
+                </button>
+                <button class="btn btn-outline-primary main-btn d-none" id="publish">
+                  <%= I18n.t("project.index.modal.publish") %>
+                  <span class="material-icons ml-3" id="arrow-icon">check</span>
+                </button>
+                <% if !@project.new_record? %>
+                  <button class="btn btn-outline-primary main-btn d-none" id="update">
+                    <%= I18n.t("project.index.modal.update") %>
+                  <span class="material-icons ml-3" id="arrow-icon">update</span>
+                  </button>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

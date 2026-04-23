@@ -1,0 +1,89 @@
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header border-0">
+                <h4 class="modal-title">Add Credits</h4>
+            </div>
+
+            <div class="modal-body2">
+                <%= form_with(url: pay_payments_path , local: true) do |f| %>
+                    <div class="form-group">
+                        <label class="signup-label">
+                          Card Number
+                        </label>
+                        <div class="form-group-box form-input-group">
+                          <%= f.text_field :credit_card, class: "form-control form-input-group", placeholder: "#{'Enter Card Number'}", required: true %>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label class="signup-label">
+                                    Exp Month
+                                </label>
+                                <div class="form-group-box">
+                                    <%= f.number_field :exp_month, class: "form-control form-input-group", placeholder: "#{'mm'}", required: true %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label class="signup-label">
+                                    Exp Year
+                                </label>
+                                <div class="form-group-box">
+                                    <%= f.number_field :exp_year, class: "form-control form-input-group", placeholder: "#{'yy'}", required: true %>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label class="signup-label">
+                                    CSC/CVC
+                                </label>
+                                <div class="form-group-box">
+                                    <%= f.text_field :cvc, class: "form-control form-input-group", placeholder: "#{'CSC/CVC'}", required: true %>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                    <div class="col-4">
+                            <div class="form-group">
+                                <label class="signup-label">
+                                    Zip
+                                </label>
+                                <div class="form-group-box">
+                                    <%= f.text_field :zipCode, class: "form-control form-input-group", placeholder: "#{'Enter Zip'}", required: true %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-8">
+                            <div class="form-group">
+                                <label class="signup-label">
+                                    Amount
+                                </label>
+                                <div class="form-group-box">
+                                    <%= f.number_field :amount,  class: "form-control form-input-group", placeholder: "#{'Enter Amount'}", required: true %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button id="btn_apply" class="btn btn-success btn-lg btn-block btn-submit-height mb-4">
+                            Pay
+                        </button>
+                    </div>
+
+                <% end %>
+            </div>
+
+        </div>
+    </div>
+</div>

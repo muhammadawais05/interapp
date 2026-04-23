@@ -1,0 +1,28 @@
+<div class="tab-pane fade" id="preview" aria-labelledby="preview" role="tabpanel" >
+  <div class="row">
+    <div class="col-md-10">
+      <h3>
+          <strong> <%= I18n.t("project.index.modal.preview_title") %> </strong>
+      </h3>
+      <p>
+          <%= I18n.t("project.index.modal.preview_text") %>
+          <span class="text-danger"><%= I18n.t("project.index.modal.custom_instruction_message") %></span>
+          <br/>
+          <%= I18n.t("project.index.modal.publish_text") %>
+      </p>
+      <p class="text-danger pl-5 d-none">
+        <%= I18n.t("project.index.modal.enter_input") %>
+      </p>
+    </div>
+  </div>
+  <div class="row justify-content-md-center form-group">
+    <div class="col-md-6">
+      <img id="image-preview"/>
+    </div>
+  </div>
+  <div class="image-preview-text px-3 w-75">
+    <p>
+      make sure you have sufficient funds in your interaction balance to run your campaign <%= link_to "Check balance", settings_user_path(current_user), class: 'check-balance' %>
+    </p>
+  </div>
+</div>

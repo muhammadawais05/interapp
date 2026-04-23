@@ -1,0 +1,138 @@
+#publish.tab-pane.fade(aria-labelledby="publish" role="tabpanel")
+  = javascript_include_tag "payment"
+  %p.text-danger.pl-5.d-none
+    = I18n.t("project.index.modal.select_option")
+  #payment-1
+    .d-flex.justify-content-md-center
+      .package-wrap#package_1
+        %p.title-text
+          = I18n.t("project.index.modal.package_1.title")
+        %p.pay-text
+          = I18n.t("project.index.modal.package_1.pay_rate")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_1.compaigns")
+        %p
+          = I18n.t("project.index.modal.package_1.experience")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_1.max_experience")
+        %p
+          = I18n.t("project.index.modal.package_1.video_text")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_1.responsive")
+        %p
+          = I18n.t("project.index.modal.package_1.access_text")
+        .payment-radio-wrap
+          %input(name="payment-radio" type="radio")
+
+      .package-wrap#package_2
+        %p.title-text
+          = I18n.t("project.index.modal.package_2.title")
+        %p.pay-text
+          = I18n.t("project.index.modal.package_2.pay_rate")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_2.compaigns")
+        %p
+          = I18n.t("project.index.modal.package_2.experience")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_2.max_experience")
+        %p
+          = I18n.t("project.index.modal.package_2.video_text")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_2.responsive")
+        %p
+          = I18n.t("project.index.modal.package_2.access_text")
+        .payment-radio-wrap
+          %input(name="payment-radio" type="radio")
+
+      .package-wrap#package_3
+        %p.title-text
+          = I18n.t("project.index.modal.package_3.title")
+        %p.pay-text
+          = I18n.t("project.index.modal.package_3.pay_rate")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_3.compaigns")
+        %p
+          = I18n.t("project.index.modal.package_3.experience")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_3.max_experience")
+        %p
+          = I18n.t("project.index.modal.package_3.video_text")
+        %p.grey-bg
+          = I18n.t("project.index.modal.package_3.responsive")
+        %p
+          = I18n.t("project.index.modal.package_3.access_text")
+        .payment-radio-wrap
+          %input(name="payment-radio" type="radio")
+
+      .package-wrap#package_4
+      %p.title-text
+        = I18n.t("project.index.modal.package_4.title")
+      %p.pay-text
+        = I18n.t("project.index.modal.package_4.pay_rate")
+      %p.grey-bg
+        = I18n.t("project.index.modal.package_4.compaigns")
+      %p
+        = I18n.t("project.index.modal.package_4.experience")
+      %p.grey-bg
+        = I18n.t("project.index.modal.package_4.max_experience")
+      %p
+        = I18n.t("project.index.modal.package_4.video_text")
+      %p.grey-bg
+        = I18n.t("project.index.modal.package_4.responsive")
+      %p
+        = I18n.t("project.index.modal.package_4.access_text")
+      .payment-radio-wrap
+        %input(name="payment-radio" type="radio")
+
+  #payment-2.d-none
+    .row.justify-content-md-center
+      .col-md-10
+        %h3.text-center
+          = I18n.t("project.index.modal.payment_text")
+        %p
+          = I18n.t("project.index.modal.payment-description")
+
+    .row.justify-content-md-center
+      .col-md-6
+        .form-group.row
+          %label.col-sm-4.col-form-label(for="amount")
+            How Much $:
+          .col-sm-8
+            %input.form-control(id="amount" type="number" value="37.50" min="37.50" max="500.00")
+
+    .row.justify-content-md-center
+      .col-md-6
+        .form-group.row
+          %label.col-sm-4.col-form-label(for="amount")
+            Promotion Code
+          .col-sm-8.promo-input
+            %input.form-control(id="promo-code" type="text")
+              %span.spinner-border.spinner-border-sm.text-primary.d-none(aria-hidden="true" role="status")
+
+  #payment-3.d-none.example.example2
+    .row.justify-content-md-center
+      .col-md-6.credit-card-wrap
+        .form-group
+          %input.form-control#name(type="text" placeholder="Name")
+
+        .form-group
+          #credit-card-number.form-control
+
+        .form-row
+          .col.form-group
+            #expiry.form-control
+          .col.form-group
+            #card-cvc.form-control
+
+        .form-group
+          #card-zip.form-control
+
+        .card-errors.error(role="alert")
+          .message
+
+        .form-group
+          %button.btn.btn-success#payment-submit.form-control
+            .spinner-border.text-primary.d-none(role="status")
+              %span.sr-only
+            %span#payment-submit-text
+              Pay Now

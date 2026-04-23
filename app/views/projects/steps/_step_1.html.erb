@@ -1,0 +1,33 @@
+<div class="tab-pane fade show active" id="orientation" aria-labelledby="orientation" role="tabpanel">
+  <div class="row">
+    <div class="col-md-12">
+      <%= f.hidden_field :orientation, id: "project-orientation" %>
+      <p>
+        <strong>
+          <%= I18n.t("project.index.modal.orientation_text") %>
+        </strong>
+      </p>
+      <p class="text-danger pl-5 d-none">
+        <%= I18n.t("project.index.modal.select_option") %>
+      </p>
+    </div>
+  </div>
+  <div class="row pl-5 justify-content-center">
+    <div class="col-md-6">
+      <%= image_tag "projects/landscape", class: "landscape-image #{ @project.orientation == "landscape" ? 'active' : '' }" %>
+      <p class="text-center">
+        <strong class="landscape-text">
+          <%= I18n.t("project.index.modal.landscape") %>
+        </strong>
+      </p>
+    </div>
+    <div class="col-md-3">
+      <%= image_tag "projects/portrait", class: "potrait-image #{ @project.orientation == "portrait" ? 'active' : '' }" %>
+      <p class="text-center ml-4 pl-2">
+        <strong class="portrait-text">
+          <%= I18n.t("project.index.modal.portrait") %>
+        </strong>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<% if session[:modal] %>
+  <% session[:modal] = false %>
+  <div class="modal fade" id="welcomeModal" tabindex="-1"  role="dialog" aria-labelledby="planModalLabel" aria-hidden="true">
+    <%= render partial: 'layouts/welcome_video_modal' %>
+  </div>
+<% end %>
+
+<% if @subscription_id.present? %>
+  <script src="https://script.tapfiliate.com/tapfiliate.js" type="text/javascript"></script>
+  <script>
+
+    var pre =  "#{ @pre }";
+    var subscription_id = "#{ @subscription_id }";
+    var customer_id = "#{ @customer_id }";
+
+    (function(t,a,p){t.TapfiliateObject=a;t[a]=t[a]||function(){
+    (t[a].q=t[a].q||[]).push(arguments)}})(window,'tap');
+
+    tap('create', '11582-631cc5', { integration: "stripe" });
+    tap('conversion', subscription_id, pre, {customer_id: customer_id});
+      (function(t,a,p){t.TapfiliateObject=a;t[a]=t[a]||function(){
+      (t[a].q=t[a].q||[]).push(arguments)}})(window,'tap');
+
+      tap('create', '11582-631cc5');
+      tap('detect', {cookie_domain: 'interappusa.com'});
+
+
+  </script>
+<% end %>
+<% if @payment.present? %>
+  <script>(async="" src="https://script.tapfiliate.com/tapfiliate.js" type="text/javascript")</script>
+  <script>
+
+    var i =
+    (function(t,a,p){t.TapfiliateObject=a;t[a]=t[a]||function(){
+    (t[a].q=t[a].q||[]).push(arguments)}})(window,'tap');
+
+    tap('create', '11582-631cc5', { integration: "stripe" });
+    tap('conversion', "#{@payment_charge["id"]}", #{@payment.amount}, {customer_id: "#{current_user.stripe_customer_id}"});
+  </script>
+<% end %>
+
+  <% if !valid_trail(current_user) %>
+    <% bal = current_user.balance.to_f/100 == 0.0  ? 'true' : 'false' %>
+    <div class="modal" id="balance-modal" tabindex="-1" role="dialog" value="<%= bal %>" >
+      <%= render partial: 'layouts/zero_balance_modal' %>
+    </div>
+  <% end %>
+
+  <div class="modal" id="img-scan-modal" tabindex="-1" role="dialog">
+    <%= render partial: 'layouts/image_scan_modal' %>
+  </div>
+  <%if !valid_trail(current_user) && current_user.balance.to_f/100 == 0.0 %>
+    <%  auto_pause(current_user)%>
+  <%end %>
+
+<div id="project-index">
+  <div class="row">
+    <div class="col-md-12 text-center mt-3">
+      <h5 class="no-margin">
+        Current Campaigns
+      </h5>
+      <p class="no-margin">
+        These are your current campaigns,
+      </p>
+      <p class="no-margin">
+        click to edit and update your content.
+      </p>
+    </div>
+  </div>
+
+  <div class="row mt-5">
+    <% @projects.each do |project| %>
+      <div class="project-wrap">
+         <% if project.status == "processing" %>
+          <i class="material-icons-outlined project-processing">
+           change_circle
+          </i>
+        <% elsif project.status == "paused" %>
+          <i class="material-icons project-pause">
+            pause
+          </i>
+        <% end %>
+        <% if Rails.env.development? || Rails.env.test? %>
+          <div class="project-index-image" style="background-image: url('<%= rails_blob_url(project.image)%>');"></div>
+        <% else %>
+          <div class="project-index-image" style="background-image: url('<%= project.image_path %>');"></div>
+        <% end %>
+        <div class="text-center project-text">
+          <%= project.name %>
+        </div>
+        <div class="project-actions">
+          <%= link_to pause_project_path(project), method: :post do %>
+           <% if project.status == "processing" %>
+              <%= I18n.t("project.index.start") %>
+            <% elsif project.status == "paused" %>
+              <%= I18n.t("project.index.start") %>
+            <% else %>
+              <%= I18n.t("project.index.pause") %>
+            <% end %>
+          <% end %>
+          |
+          <%= link_to edit_project_path(project), data: { remote: true } do %>
+            <%= I18n.t("project.index.edit") %>
+          <% end %>
+          |
+          <%= link_to project_path(project), method: :delete, data: { confirm: "Are you sure you want to delete #{project.name}?" } do %>
+            <%= I18n.t("project.index.delete") %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="modal fade" id="new_project" tabindex="-1" role="dialog" data-backdrop="static" ></div>
+</div>

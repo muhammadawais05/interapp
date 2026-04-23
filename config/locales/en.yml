@@ -1,0 +1,246 @@
+en:
+  mailer:
+    user:
+      invite:
+        subject: Invitation to interapp
+
+  application_title: InterApp
+  errors:
+    unauthorized: You are not authorized to access this page
+  layout:
+    logout: Logout
+    login: LOGIN
+    signup: SIGNUP
+    interapp: InterApp
+    creator: Creator
+    clients: Clients
+    app_users: App Users
+    users: Users
+    approvals: Approvals
+
+  approvals:
+    title: Project Approvals
+    approve: Approve
+    modal:
+      title: Select Client
+
+  public:
+    done: Done
+
+  signup:
+    first_name: Jhon
+    last_name: Deo
+    email: johan@gmail.com
+    credit_card: 4242424242424242
+    month: 01
+    year: 22
+    cvc: 5444
+    password: Password
+    start_useing: "Start using the world's #1 platform to create interactive experiences with augmented reality!"
+    agree_term: I agree to the Terms of Use
+    privacy_statement: By registering I confirm that I have read and agree to the Privacy Statement.
+    signup_button: "I'm Ready to Create Interactive Experiences"
+
+  login:
+    tell: TELL YOUR
+    pix_story: PIXSTORY
+    page_title: INTERAPP
+    login_title: Sign in
+    email: Enter email
+    password: Enter password
+    title: Interactive Creator Login
+    log_in_button: LOG ME INTO MY ACCOUNT
+    login_descirption: Transform your print, packaging and apparel graphics into engaging interactive experiences with your easy to use interactive content creator.
+    dont_have: Don't yet have an account signup today.
+    start_creating: Start Creating Today
+    terms: Terms of Use
+    privacy: Privacy Policy
+    cookies: Cookies
+    contact: Contact
+    copywrite: Copyright 2019 InterAppUSA.com, inc. All rights reserved. Various trademarks held by their respective owners. InterApp, INC. Salesforce 1029 Ste 301 H Street Sacramento, CA 95814 United States
+
+  client:
+    index:
+      folder: Folder Picture
+      title: CAMPAIN OVERVIEW
+      clients: Clients
+      count: (%{count})
+      new_client: New Client
+      client_name: Client Name
+      projects: Projects
+      date_created: Date Created
+      mark_top: Mark Top
+      delete: Delete
+      edit: Edit
+      modal:
+        title: Add Client Name
+        cancel: Cancel
+        confirm: Confirm
+
+  project:
+    index:
+      title: OVERVIEW
+      projects: Projects
+      count: (%{count})
+      new_project: New Project
+      download_report: Download Report
+      project_name: Project Name
+      rating: Rating
+      status: Status
+      date_created: Date Created
+      actions: Actions
+      confirm_deletion: Are you sure you want to delete %{project_name}?
+      image_hits: Image Hits
+      link_hits: Link Hits
+      processing: Processing
+      pause: Pause
+      start: Start
+      edit: Edit
+      delete: Delete
+      archive: Archive
+      modal:
+        browse: browse
+        select_option: Please select an option
+        enter_input: Please attach a video or enter a url
+        title: Lets Start Creating Your Campagin
+        template_title: Choose Your Template
+        layout_orientation: Choose your layout orientation
+        tempalte: Choose your template
+        upload_video: Upload video
+        upload_video_note: MP4 no larger than 100MB
+        upload_target: Upload Target
+        upload_description: Name and add your target to move forward
+        connect_media: Connect Media
+        connect_links: Connect Links
+        preview: Preview
+        publish: Publish
+        orientation_text: Let’s Start Creating Your Campaign
+        landscape: Landscape
+        portrait: Portrait
+        back: Back
+        next: Next
+        update: Update
+        template_text: You can choose from two template options for your campaign. Option 1 is best for campaigns with one media interaction such as a video or animated Gif. Option 2 is best for campaigns that display 2 media interactions such as a video or animated Gif as well as an image gallery.
+        option_1: Option 1
+        option_2: Option 2
+        name: Name Campaign
+        add_target: Add your target
+        target_description: This is the image to be scanned, 1MB Max and JPEG  RGB color mode only.
+        Enter_here: Enter here
+        choose_file: Choose file...
+        media_title: Connect Media
+        connect_links: Connect Links
+        media_text_1: Connecting your media is easy, simply choose a video from your device or copy and paste the unique URL from
+        media_text_2: "Note: You can only have one media interaction per campaign."
+        youtube: YouTube
+        giphy: GIPHY
+        upload_audio: Upload Audio
+        gallery_message: 250MB Max, JPEN, PNG and RGB color only
+        custom_imagery: Enhance your campaign with custom imagery, photos or graphics
+        or: OR
+        link_text: Now it is time to connect your hyperlinks, this is a great way to direct interactions to your social media pages, or unique web pages, just copy and paste the URL in the required box
+        social_links: Connect Links
+        social_message: These are the default buttons that appear within the app
+        facebook: Facebook
+        instagram: Instagram
+        website: Website
+        custom_button: Upload Custom Buttons
+        custom_button_message: PNG, RGB color mode 1:1 image ratio
+        name_exists: Name already exists, please try another one.
+        uploading: Uploading data...
+        uploading_message: Please wait while we connect your media to your target. This could take up to 3 minutes for larger video files.
+        preview_title: Preview
+        preview_text: Download InterApp to scan the target on the screen and test your experience. Click publish to make your campaign active. If any changes are needed you can edit your campaign from the campaigns tab. Please click back if you want to make any modifications.
+        custom_instruction_message: If your experience doesn't trigger or the preview does not appear here, please make sure your target is a JPEG, RGB and no more than 1MB and start over.
+        publish_text: Click publish to make your campaign active.
+        payment_text: Purchase Experience Credits
+        payment-description: Your credits will be deducted each time an experience occurs on your campaigns. You can Purchase a minimum of $37.50 to a maximum of $500.00
+        package_1:
+          title: STARTER
+          pay_rate: 14.99$/month
+          compaigns: 2 Compaigns/Month
+          experience: .15$/Experience
+          max_experience: 250 Experiences Max
+          video_text: Video, Web links, Custom Buttons
+          responsive: Responsive support
+          access_text: Access to creative market place
+        package_2:
+          title: BUSINESS
+          pay_rate: 39.95$/month
+          compaigns: 20 Compaigns/Month
+          experience: .10$/Experience
+          max_experience: 1000 Experiences Max
+          video_text: Video, Web links, Custom Buttons
+          responsive: Responsive support
+          access_text: Access to creative market place
+        package_3:
+          title: PROFESSIONAL
+          pay_rate: 99.95$/month
+          compaigns: 50 Compaigns/Month
+          experience: .05$/Experience
+          max_experience: 3D, HTML Coming Soon
+          video_text: Video, Web links, Custom Buttons
+          responsive: Responsive support
+          access_text: Access to creative market place
+        package_4:
+          title: FREEMIUM
+          pay_rate: 0.00$/month
+          compaigns: 1 Compaign/Month
+          experience: 20$/Experience
+          max_experience: 3D, HTML Coming Soon
+          video_text: Video, Web links, Custom Buttons
+          responsive: Responsive support
+          access_text: Access to creative market place
+
+    show:
+      edit_name: Edit Name
+      delete: Delete
+      update_file: Update 3D File
+      client: "Client: %{client}"
+      target_id: "Target Id: %{target_id}"
+      rating: "Rating: %{rating}"
+      points: "Points: %{points}"
+      created_at: "Created On: %{created_at}"
+      last_updated: "Last Updated On: %{updated_at}"
+      image_hits: "Image Hits: %{score}"
+      link_hits: "Link Hits: %{count}"
+      model_file: "3D Model File:"
+      modal:
+        file_title: Update 3D file
+        title: Update project name
+        updating: Updating project...
+
+  analytics:
+    title: Analytics
+    description: Please review your daily campaigns analytics.
+
+  user:
+    new:
+      title: Create new user
+      first_name: First Name *
+      last_name: Last Name *
+      email: Email *
+      username: Username *
+      number: Number
+      client: Assign Client *
+      create: Create User
+      password: Password
+      password_confirmation: Password Confirmation
+      set_password: Set Password
+      submit: Submit
+
+  user_data:
+    users: Users
+    admin_index:
+      title: Users
+      create_user: Create New User
+    index:
+      download_report: Download Report
+      reset_scores: Reset Scores
+      confirm_reset: Are you sure you want to reset score?
+      title: App Users
+      clients: Back to Clients
+      name: Name
+      email: Email
+      score: Score
+      number: Number

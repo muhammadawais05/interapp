@@ -1,0 +1,174 @@
+<head>
+  <script type = 'text/javascript'>
+    GrowthHero.recordAddToCart(current_user.email);
+  </script>
+</head>
+<div class="tab-content card" id="myTabContent">
+  <%= form_for(current_user, url: user_path(current_user), html: { method: :put }) do |f| %>
+    <div class="row mt-2 mb-2">
+      <div class="col-md-12 settings-title">
+          Update Information
+      </div>
+    </div>
+    <% if current_user.errors.any? %>
+      <div class="row">
+        <div class="col-md-10">
+          <ul>
+            <% current_user.errors.full_messages.each do |msg| %>
+              <li class="text-danger">
+                <%= msg %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+    <div class="row mt-5">
+      <div class="col-md-6">
+        <div class="form-group mt-3">
+          <%= image_tag 'user.png', class: 'setting-icon' %>
+          <label for="first_name">First Name</label>
+          <%= f.text_field :first_name, class: "form-control form-input-group", placeholder: "Enter here", id: "first_name" %>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mt-3">
+          <%= image_tag 'user.png', class: 'setting-icon' %>
+          <label for="last_name">Last Name</label>
+          <%= f.text_field :last_name, class: "form-control form-input-group", placeholder: "Enter here", id: "last_name" %>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <div class="form-group mt-3">
+          <%= image_tag 'telephone.svg', class: 'setting-icon phone-number' %>
+          <label for="phone_number">Phone Number</label>
+          <%= f.number_field :phone_number, class: "form-control form-input-group", placeholder: "Enter here", id: "phone-number" %>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <div class="form-group mt-3">
+          <%= image_tag 'email.png', class: 'setting-icon' %>
+          <label for="email">Email</label>
+          <%= f.email_field :email, class: "form-control form-input-group", placeholder: "Enter here", id: "email" %>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <div class="form-group mt-3">
+          <%= image_tag 'password.png', class: 'setting-icon' %>
+          <label for="password">Password</label>
+          <%= f.password_field :password, class: "form-control form-input-group", placeholder: "Enter here", id: "password" %>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <div class="form-group mt-3">
+          <%= image_tag 'password.png', class: 'setting-icon' %>
+          <label for="password_confirmation">Confirm password</label>
+          <%= f.password_field :password_confirmation, class: "form-control form-input-group", placeholder: "Enter here", id: "password_confirmation" %>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4 justify-content-end">
+        <%= f.submit "Update", class: "btn btn-update" %>
+    </div>
+  <% end %>
+  <hr id="setting-hr"/>
+  <%if !current_user.subscription%>
+    <p class="text-danger"><span>Note: </span>Please provide credit card information to add funds or change a plan.</p>
+  <%end%>
+  <div class="row" id= "disable-input">
+    <div class="col-md-12 mt-3">
+        <h3><strong>
+          Billing
+        </strong></h3>
+          <% if current_user.subscription %>
+            <% if Stripe::Subscription.retrieve(current_user.subscription.subscription_id)[:status] != "canceled" %>
+              <span> Current plan: <strong><%= current_user.user_package_name %> LEVEL $<%= current_user.subscription&.amount %>/<%= current_user.subscription&.time %></strong> <strong style="color: #54A55B"><%= current_user.subscription&.active ? "Active": "Inactive" %></strong> <%= trial_days_left %> days left in billing cycle  </span>
+              <%= link_to cancel_subscription_path, method: :post, class: "btn btn-cancel ml-4", data: { confirm: "Are you sure you want to unsubscribe?" } do %>
+                Cancel
+              <% end %>
+            <% end %>
+            <br><span> <%= "Stored card: #{current_user.first_name} #{current_user.last_name} Exp: #{@exp_month}/#{@exp_year} Last: #{@last4}" %> </span>
+          <% end %><br/><br/>
+          <p>Update plan, click submit to complete</p>
+          <%= form_with(url: subscription_path(current_user), id:'plan-form', local: true, method: :post) do |f| %>
+            <%= f.hidden_field :package, value: '0' %>
+            <div class="field">
+              <%= f.select :package,  options_for_select([['Choose...','0'],['Starter','14.99',{class: 'dropdown-item form-input-group'}],['Business','39.99',{class: 'dropdown-item form-input-group'}],['Professional','99.99',{class: 'dropdown-item form-input-group'}]]),{}, class: 'form-control dropdown form-input-group', placeholder:'Choose..', disabled: current_user.subscription.nil? || Stripe::Subscription.retrieve(current_user.subscription.subscription_id)[:status] == "canceled" || current_user.subscription.active == false %>
+            </div>
+            <div class="row">
+              <div class="balance">
+                <p>
+                  Interaction Balance($<%= if current_user.package == 'package_1' then '0.10' elsif current_user.package == 'package_2' then '0.05' elsif current_user.package == 'package_3' then '0.03' elsif current_user.package == "package_4" then '0.20' end %>/view):<span class="balance-amount"> <%= "$#{(current_user.balance).to_i/100}" %> </span>
+                </p>
+              </div>
+                <div class="balance-text mt-4">
+                  <p>
+                    Add funds to your experience balance,min $10 required.(Your campaigns will not run when your balance reaches $0)
+                  </p>
+                </div>
+            </div>
+            <div class="row">
+              <div class="col-md-9">
+                <%= f.number_field :balance, class:"form-control form-input-group w-100", placeholder: '$0.00', disabled: current_user.subscription.nil? %>
+              </div>
+              <div class="col-md-3 actions text-right">
+                <%= f.submit "Submit", class: 'submit-btn', disabled: current_user.subscription.nil? %>
+              </div>
+          <% end %>
+          </div>
+    </div>
+  </div>
+  <hr id="setting-hr"/>
+  <div class="row mb-4" id="title">
+    <h4><strong> Add/Update Credit Card </strong><h4>
+  </div>
+  <%= form_with(url: card_update_user_path(current_user), local: true, method: :post) do |f| %>
+    <div class="row">
+      <div class="col-md-5">
+        <%= f.label :card_number, "Card number" %>
+        <%= f.number_field :credit_card , class: 'form-control form-input-group w-100', placeholder: 'Enter 16 digit credit card number', min: 0, onKeyPress: "if(this.value.length==16) return false;"  %>
+      </div>
+      <div class="col-md-3">
+        <%= f.label :exp_date, "Exp date" %>
+        <%= f.text_field :exp_date, class: 'form-control form-input-group w-100', placeholder: 'MM/YY', maxlength:5 %>
+      </div>
+      <div class="col-md-2">
+        <%= f.label :cvv, "CVV" %>
+        <%= f.number_field :cvv, class: 'form-control form-input-group w-100', placeholder:'CVV', min: 0,  onKeyPress: "if(this.value.length == 3) return false;" %>
+      </div>
+      <div class="col-md-2">
+        <%= f.label :zip, "Zip" %>
+        <%= f.number_field :zip, class: 'form-control form-input-group w-100',  placeholder: 'Zip', min: 0, onKeyPress: "if(this.value.length == 5) return false;"  %>
+      </div>
+      <div class="col-md-2 ">
+        <%= f.hidden_field :plan, class: 'form-control form-input-group w-100', value: check_plan_id(current_user) %>
+      </div>
+      <div class="col-md-2">
+        <%= f.hidden_field :amount, class: 'form-control form-input-group w-100', value: check_plan_amount(current_user) %>
+      </div>
+      <div class="col-md-2">
+        <%= f.hidden_field :time, class: 'form-control form-input-group w-100', value: check_plan_time(current_user) %>
+      </div>
+    </div>
+    <div class="row mt-4 justify-content-end">
+      <%= f.submit "Update", class: "btn btn-update" %>
+    </div>
+  <% end %>
+  <hr id="setting-hr"/>
+  <div class="row" id="cancel-plan">
+      <h4><strong> Cancel Plan </strong><h4>
+  </div>
+  <div class="mt-5">
+    <%= link_to cancel_subscription_path, method: :post, class: "close-btn ml-5", data: { confirm: "Are you sure you want to unsubscribe?" } do %>
+        Close Account
+    <% end %>
+  </div>
+</div>
